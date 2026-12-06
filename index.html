@@ -31,6 +31,90 @@ a{color:var(--ai)}
 .qr svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+
+<style>
+#book .pg{display:none;min-height:100svh;padding-bottom:96px}
+#book .pg.on{display:block;animation:pgin .35s ease}
+@keyframes pgin{from{opacity:0;transform:translateX(var(--dx,24px))}to{opacity:1;transform:none}}
+#book .pg>section{min-height:calc(100svh - 96px)}
+.bk-nav{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:99px;padding:6px;box-shadow:0 8px 24px rgba(60,40,20,.16);z-index:30;width:min(560px,calc(100% - 20px))}
+.bk-nav button{border:0;background:var(--cream);border-radius:99px;min-width:48px;height:48px;font:800 20px "M PLUS Rounded 1c",sans-serif;color:var(--ink);cursor:pointer}
+.bk-nav button:disabled{opacity:.3;cursor:default}
+.bk-nav .bk-mid{flex:1;min-width:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 6px}
+.bk-mid small{font:500 12px "Noto Sans TC",sans-serif;color:var(--mute)}
+.bk-mid b{font:800 16px "M PLUS Rounded 1c",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bk-nav button:focus-visible{outline:3px solid var(--ai)}
+.bk-menu{position:fixed;inset:0;background:rgba(40,30,20,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.bk-menu[hidden]{display:none}
+.bk-sheet{background:var(--bg);width:min(620px,100%);max-height:80svh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.bk-sheet h3{margin:0 0 12px;font-size:22px}
+.bk-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bk-list button{text-align:left;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;min-height:48px;font:500 15px "Noto Sans TC",sans-serif;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
+.bk-list button i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px "M PLUS Rounded 1c",sans-serif;background:var(--cream)}
+.bk-list button.cur{border-color:var(--shu)}
+.bk-close{margin-top:14px;width:100%;min-height:48px;border-radius:99px;border:2px solid var(--line);background:var(--cream);font:800 16px "M PLUS Rounded 1c",sans-serif;cursor:pointer}
+.swipe-hint{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:6px 14px;border-radius:99px;z-index:29;opacity:.9;pointer-events:none;transition:opacity .6s}
+</style>
+
+<style>
+/* polish pass */
+.title h2{background:linear-gradient(transparent 62%,#f9d3cc 62%,#f9d3cc 92%,transparent 92%);padding:0 6px}
+.ski .title h2{background:linear-gradient(transparent 62%,#ffffff 62%,#ffffff 92%,transparent 92%)}
+.pgtag{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,16px) 0;max-width:1240px;margin:0 auto;pointer-events:none}
+.pgtag .tape{display:inline-block;background:color-mix(in srgb,var(--tc,#a2b981) 75%,#fff);color:#3b3632;font:800 13px "M PLUS Rounded 1c",sans-serif;padding:4px 14px 4px 12px;transform:rotate(-2deg);clip-path:polygon(0 8%,4% 0,96% 6%,100% 0,98% 92%,100% 100%,3% 95%,0 100%,2% 50%);box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.pgtag .no{font:800 13px "M PLUS Rounded 1c",sans-serif;color:var(--mute)}
+#book .pg{position:relative;background:var(--bg)}
+#book .pg::after{content:"";display:block;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Crect width='48' height='24' fill='%23fbe9e4'/%3E%3Cg fill='none' stroke='%23efb7ac' stroke-width='1.6'%3E%3Cpath d='M0 24a24 24 0 0 1 48 0M8 24a16 16 0 0 1 32 0M16 24a8 8 0 0 1 16 0'/%3E%3Cpath d='M-24 12a24 24 0 0 1 48 0M24 12a24 24 0 0 1 48 0M-16 12a16 16 0 0 1 32 0M32 12a16 16 0 0 1 32 0'/%3E%3C/g%3E%3C/svg%3E")}
+#book .pg:first-child::after,#book .pg:last-child::after{display:none}
+#book .pg:first-child .pgtag{display:none}
+.pg>section.band:first-of-type{padding-top:18px}
+.shop,.op,.ht,.cd,.ar,.tk,.gear,.dpage{box-shadow:0 6px 18px rgba(90,60,30,.07)}
+/* day banner */
+.dban{position:relative;border-radius:26px;overflow:hidden;margin:0 0 18px;height:clamp(160px,22vw,210px);color:#2f2a26}
+.dban svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.dban .txt{position:absolute;left:clamp(18px,3vw,32px);bottom:clamp(14px,2.4vw,24px);z-index:1;background:rgba(255,255,255,.88);border-radius:18px;padding:10px 16px 12px;max-width:calc(100% - 150px)}
+.dban .dn{display:inline-block;background:var(--dc);color:#fff;font:800 14px "M PLUS Rounded 1c",sans-serif;padding:3px 12px;border-radius:99px;text-shadow:none;margin-bottom:6px}
+.dban .big{font:800 clamp(30px,4.6vw,46px)/1.05 "M PLUS Rounded 1c",sans-serif}
+.dban .big small{font-size:.5em;margin-left:8px;font-weight:500}
+.dban .ttl{font:800 clamp(18px,2.4vw,24px) "M PLUS Rounded 1c",sans-serif;margin-top:4px}
+.dban .ic{position:absolute;right:clamp(14px,3vw,36px);top:50%;transform:translateY(-50%) rotate(-6deg);width:clamp(84px,13vw,130px);height:clamp(84px,13vw,130px);background:#fff;border-radius:50%;padding:12px;box-shadow:0 8px 0 rgba(0,0,0,.08);z-index:1}
+.dban .ic svg{width:100%;height:100%}
+.pg .dpage .dhead{display:none}
+.pg .dpage{border-radius:26px}
+.pg .dpage .memo{margin-top:0}
+/* timeline dots */
+.dpage .tl{position:relative;padding-left:30px}
+.dpage .tl::before{content:"";position:absolute;left:8px;top:16px;bottom:16px;width:3px;border-radius:2px;background:color-mix(in srgb,var(--dc,#e2574c) 35%,#fff)}
+.dpage .tl li{position:relative;border-bottom:0;padding:10px 0}
+.dpage .tl li::before{content:"";position:absolute;left:-28px;top:16px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--dc,#e2574c)}
+.dpage .tl time{color:var(--dc-d,#c4473d)}
+.dpage .today{background:color-mix(in srgb,var(--dc,#a2b981) 12%,#fff);border-radius:20px;padding:16px}
+.dpage .today .tc{background:#fff}
+.dpage .today h4{display:flex;align-items:center;gap:8px}
+.dpage .today h4::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dc)}
+.tl span.tag{color:#fff}
+@media(max-width:600px){.dban .ic{top:16px;transform:rotate(-6deg);width:76px;height:76px;padding:10px}.dban .txt{max-width:calc(100% - 36px)}}
+</style>
+<style>
+#book .pg:first-child{display:none;flex-direction:column}
+#book .pg:first-child.on{display:flex}
+#book .pg:first-child .cover{flex:1;display:flex;flex-direction:column}
+#book .pg:first-child .cover-t{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-bottom:0}
+#book .pg:first-child .waves{margin-top:auto}
+.cover-t .waves{align-self:stretch;margin-left:calc(-1 * max(5vw,16px));margin-right:calc(-1 * max(5vw,16px))}
+#book .pg:first-child{padding-bottom:0}
+#book .pg:first-child .cover-t{padding-bottom:96px;background:#fffdf8}
+#book .pg:first-child .waves{margin-bottom:-96px;height:120px}
+</style>
+<style>
+#book .pg:first-child .poster{height:clamp(300px,46vw,44svh);flex:none}
+.cv-mates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:min(520px,100%);margin:22px auto 0}
+.cv-mates .mate .ring{width:min(64px,100%);padding:3px;box-shadow:0 3px 0 color-mix(in srgb,var(--c) 70%,#000 10%)}
+.cv-mates .mate img{border-width:2px}
+.cv-mates .mate b{font-size:13px}
+.cv-start{margin-top:22px;border:0;background:var(--shu);color:#fff;font:800 17px "M PLUS Rounded 1c",sans-serif;padding:12px 26px;border-radius:99px;min-height:48px;cursor:pointer;box-shadow:0 4px 0 #b8433a}
+.cv-start:active{transform:translateY(2px);box-shadow:0 2px 0 #b8433a}
+</style>
 </head>
 <body>
 
@@ -78,7 +162,7 @@ a{color:var(--ai)}
 .cover-t::before{content:"";position:absolute;left:-5%;right:-5%;top:-70px;height:140px;background:#fffdf8;border-radius:50%}
 .cover-t>*{position:relative}
 .yr{font:800 clamp(26px,3.4vw,40px)/1 "M PLUS Rounded 1c",sans-serif;color:#4a4440}
-.cover h1{font-size:clamp(38px,9vw,108px);color:#3f3a36;letter-spacing:.02em;margin-top:6px}
+.cover h1{font-size:clamp(28px,10.5vw,84px);color:#3f3a36;letter-spacing:0;margin-top:6px;overflow-wrap:anywhere}
 .cover .when{font-size:clamp(17px,2.2vw,24px);color:#5d5650;margin:14px 0 0;letter-spacing:.06em}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:820px}
 .chip{background:var(--cream);border:2px dashed #e7d7bf;border-radius:14px;padding:8px 16px;text-align:center}
@@ -658,6 +742,88 @@ const IMG={"nakamachi": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
   const box=document.getElementById("chk");
   box.innerHTML=items.map((t,i)=>`<label><input type="checkbox" id="c${i}" ${saved[i]?"checked":""}><span>${t}</span></label>`).join("");
   box.addEventListener("change",e=>{const m=e.target.id.match(/^c(\d+)$/);if(!m)return;saved[m[1]]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(err){}});
+}
+</script>
+
+<div class="bk-nav" role="navigation" aria-label="翻頁"><button id="bkp" type="button" aria-label="上一頁">←</button><button id="bkm" class="bk-mid" type="button" aria-label="目錄"><small id="bkn"></small><b id="bkt"></b></button><button id="bkx" type="button" aria-label="下一頁">→</button></div>
+<div class="bk-menu" id="bkmenu" hidden><div class="bk-sheet"><h3>目錄</h3><div class="bk-list" id="bklist"></div><button class="bk-close" id="bkclose" type="button">關閉</button></div></div>
+<script>
+{
+  const $=s=>document.querySelector(s);
+  const book=document.createElement("main");book.id="book";
+  const pages=[];
+  const mk=(t,nodes,color)=>{const p=document.createElement("div");p.className="pg";p.dataset.t=t;if(color)p.dataset.c=color;nodes.filter(Boolean).forEach(n=>p.appendChild(n));pages.push(p)};
+  mk("封面",[$("header.cover")]);
+  mk("旅伴",[$("#us")]);
+  mk("行程簡介",[$("#route")]);
+  const dayStart=pages.length;
+  const C=["#ec7a6f","#f2ae72","#e6c85a","#a9c77e","#86c1e6","#9aa6e0","#c49be0"];
+  document.querySelectorAll("#dpages .dpage").forEach((d,i)=>{d.hidden=false;const s=document.createElement("section");s.className="band";s.id="day"+i;const w=document.createElement("div");w.className="wrap";w.appendChild(d);s.appendChild(w);const dt=d.querySelector(".dd").firstElementChild.firstChild.textContent.trim();mk(dt+" "+d.querySelector("h3").textContent,[s],C[i])});
+  const dsec=$("#days");if(dsec)dsec.remove();
+  [["#flight","航班"],["#stay","住宿"],["#eat","1/22 錦糸町吃什麼"],["#food","上野・妙高美食"],["#ski","滑雪專區"],["#kawagoe","1/27 近郊一日遊"],["#shop","各自逛街去哪"],["#todo","行前清單"]].forEach(([s,t])=>mk(t,[$(s),s==="#todo"?$(".iconband"):null,s==="#todo"?$("footer"):null]));
+  const toc=$("nav.toc");if(toc)toc.remove();
+  const tokyo=[1,0,0,0,1,1,1];
+  const scene=(i,c)=>{const sky=`<rect width="800" height="220" fill="${c}"/><circle cx="640" cy="64" r="34" fill="#fff" opacity=".35"/>`;
+    if(tokyo[i]){let b="";let x=0,s=i*31+7;const r=()=>(s=s*16807%2147483647)/2147483647;while(x<800){const w=30+r()*50,ht=40+r()*90;b+=`<rect x="${x}" y="${220-ht}" width="${w-4}" height="${ht}" fill="#fff" opacity="${(.18+r()*.2).toFixed(2)}"/>`;x+=w}
+      return sky+b+`<rect x="560" y="40" width="7" height="180" fill="#fff" opacity=".5"/><rect x="553" y="90" width="21" height="7" rx="2" fill="#fff" opacity=".5"/><path d="M0 205 Q400 190 800 205 L800 220 L0 220Z" fill="#fff" opacity=".5"/>`}
+    return sky+`<path d="M0 220 L140 110 L230 160 L360 70 L470 150 L600 90 L800 180 L800 220Z" fill="#fff" opacity=".3"/><path d="M360 70 L392 96 L376 104 L360 92 L344 106 L330 96Z M140 110 L162 128 L150 134 L140 126 L128 136 L118 128Z" fill="#fff" opacity=".9"/><path d="M0 200 Q300 170 800 196 L800 220 L0 220Z" fill="#fff" opacity=".75"/>`+[...Array(26)].map((_,k)=>`<circle cx="${(k*97+i*37)%800}" cy="${(k*53)%170}" r="${2+(k%3)}" fill="#fff" opacity=".7"/>`).join("")};
+  const darker=c=>`color-mix(in srgb,${c} 70%,#000)`;
+  pages.forEach((p,i)=>{
+    const tag=document.createElement("div");tag.className="pgtag";
+    if(p.dataset.c)tag.style.setProperty("--tc",p.dataset.c);
+    tag.innerHTML=`<span class="tape">${p.dataset.t}</span><span class="no">P.${String(i+1).padStart(2,"0")}</span>`;
+    p.insertBefore(tag,p.firstChild);
+    const dp=p.querySelector(".dpage");
+    if(dp){const di=i-dayStart,c=p.dataset.c;p.style.setProperty("--dc",c);p.style.setProperty("--dc-d",darker(c));
+      const dd=dp.querySelector(".dd").innerText.split("\n"),t=dp.querySelector("h3").textContent,st=dp.querySelector(".stay").textContent,icon=dp.querySelector(".art use").getAttribute("href");
+      const ban=document.createElement("div");ban.className="dban";ban.style.setProperty("--dc",darker(c));
+      ban.innerHTML=`<svg class="sc" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${scene(di,c)}</svg><div class="txt"><span class="dn">Day ${di+1}・${st}</span><div class="big">${dd[0]}<small>${dd[1]||""}</small></div><div class="ttl">${t}</div></div><div class="ic"><svg><use href="${icon}"/></svg></div>`;
+      dp.parentNode.insertBefore(ban,dp)}
+  });
+  {const ct=pages[0].querySelector(".cover-t"),w=ct.querySelector(".waves"),m=pages[1].querySelector(".mates");
+   if(m){const c=m.cloneNode(true);c.className="cv-mates";ct.insertBefore(c,w)}
+}
+  pages.forEach(p=>book.appendChild(p));
+  document.body.insertBefore(book,document.querySelector(".bk-nav"));
+  let cur=-1;
+  const list=$("#bklist");
+  list.innerHTML=pages.map((p,i)=>`<button type="button" data-i="${i}"><i style="${p.dataset.c?`background:${p.dataset.c};color:#fff`:""}">${i+1}</i><span>${p.dataset.t}</span></button>`).join("");
+  const go=(i,opts={})=>{
+    i=Math.max(0,Math.min(pages.length-1,i));
+    if(i!==cur){
+      if(cur>=0)pages[cur].classList.remove("on");
+      pages[i].style.setProperty("--dx",(i<cur?-24:24)+"px");
+      pages[i].classList.add("on");cur=i;
+      $("#bkn").textContent=`${i+1} / ${pages.length}`;$("#bkt").textContent=pages[i].dataset.t;
+      $("#bkp").disabled=i===0;$("#bkx").disabled=i===pages.length-1;
+      list.querySelectorAll("button").forEach((b,j)=>b.classList.toggle("cur",j===i));
+      if(location.hash!=="#p"+(i+1)){try{history.replaceState(null,"","#p"+(i+1))}catch(e){try{location.hash="p"+(i+1)}catch(e2){}}}
+    }
+    if(opts.el){opts.el.scrollIntoView({block:"start"})}else if(!opts.keep){window.scrollTo(0,0)}
+  };
+  $("#bkp").addEventListener("click",()=>go(cur-1));
+  $("#bkx").addEventListener("click",()=>go(cur+1));
+  const menu=$("#bkmenu");
+  $("#bkm").addEventListener("click",()=>{menu.hidden=false});
+  $("#bkclose").addEventListener("click",()=>{menu.hidden=true});
+  menu.addEventListener("click",e=>{if(e.target===menu)menu.hidden=true;const b=e.target.closest("button[data-i]");if(b){menu.hidden=true;go(+b.dataset.i)}});
+  document.addEventListener("click",e=>{
+    const col=e.target.closest("#rt .col");
+    if(col){e.stopPropagation();e.preventDefault();go(dayStart+[...col.parentNode.children].indexOf(col));return}
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const id=a.getAttribute("href").slice(1);const el=id&&document.getElementById(id);if(!el)return;
+    const pg=el.closest(".pg");if(!pg)return;e.preventDefault();
+    const idx=pages.indexOf(pg);go(idx,{el:el.classList.contains("band")?null:el});
+  },true);
+  document.addEventListener("keydown",e=>{if(e.target.closest("input,textarea")||!menu.hidden)return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1)});
+  let sx=0,sy=0,ok=false;
+  book.addEventListener("touchstart",e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY;ok=!e.target.closest(".scroll,input,.dtabs")},{passive:true});
+  book.addEventListener("touchend",e=>{if(!ok)return;const t=e.changedTouches[0];const dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8){go(cur+(dx<0?1:-1))}},{passive:true});
+  window.addEventListener("hashchange",()=>{const m=location.hash.match(/^#p(\d+)$/);if(m)go(+m[1]-1)});
+  let start=0;const m=location.hash.match(/^#p(\d+)$/);
+  if(m){start=+m[1]-1}else{const n=new Date();if(n.getFullYear()===2027&&n.getMonth()===0&&n.getDate()>=22&&n.getDate()<=28)start=dayStart+n.getDate()-22}
+  go(start);
+  if(start===0){const hint=document.createElement("div");hint.className="swipe-hint";hint.textContent="左右滑動或按箭頭翻頁";document.body.appendChild(hint);setTimeout(()=>{hint.style.opacity=0;setTimeout(()=>hint.remove(),700)},3500)}
 }
 </script>
 </body>
